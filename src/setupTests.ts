@@ -16,14 +16,14 @@ Object.defineProperty(window, 'matchMedia', {
 });
 
 // Mock ResizeObserver
-(globalThis as Record<string, unknown>).ResizeObserver = jest.fn().mockImplementation(() => ({
+(globalThis as Record<string, unknown>)['ResizeObserver'] = jest.fn().mockImplementation(() => ({
   observe: jest.fn(),
   unobserve: jest.fn(),
   disconnect: jest.fn(),
 }));
 
 // Mock IntersectionObserver
-(globalThis as Record<string, unknown>).IntersectionObserver = jest.fn().mockImplementation(() => ({
+(globalThis as Record<string, unknown>)['IntersectionObserver'] = jest.fn().mockImplementation(() => ({
   observe: jest.fn(),
   disconnect: jest.fn(),
 }));

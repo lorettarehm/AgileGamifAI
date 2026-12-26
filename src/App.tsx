@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Game, GameFilters } from './types';
 import Header from './components/Header';
 import GameFilter from './components/GameFilter';
