@@ -19,6 +19,7 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "@huggingface/inference": "^2.6.4",
     "@supabase/supabase-js": "^2.90.1",
     "class-variance-authority": "^0.7.0",
     "lucide-react": "^0.546.0",
