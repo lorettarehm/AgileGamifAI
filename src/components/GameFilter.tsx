@@ -135,7 +135,7 @@ const GameFilter: React.FC<GameFilterProps> = ({ filters, onFilterChange }) => {
       </div>
 
       {expanded && (
-        <div className="space-y-4 animate-fadeIn">
+        <div className="space-y-4 animate-fade-in">
           <div>
             <h3 className="font-medium text-teal-700 mb-2">Framework</h3>
             <div className="flex flex-wrap gap-2">
