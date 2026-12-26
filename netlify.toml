@@ -18,11 +18,12 @@
   node_bundler = "esbuild"
 
 [[redirects]]
-  # Handle client-side routing
+  # Handle client-side routing. No Role condition: Role matches
+  # Netlify Identity/JWT roles, so gating on "anonymous" (a role no
+  # visitor carries) made Netlify serve its default 404 for /*.
   from = "/*"
   to = "/index.html"
   status = 200
-  conditions = {Role = ["anonymous"]}
 
 # Environment variables for functions (example)
 [context.production.environment]
