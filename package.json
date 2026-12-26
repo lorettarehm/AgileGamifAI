@@ -16,7 +16,8 @@
     "test:coverage": "jest --coverage",
     "test:ci": "jest --ci --coverage --watchAll=false",
     "type-check": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
-    "prepare": "husky"
+    "prepare": "husky",
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "@huggingface/inference": "^2.6.4",
