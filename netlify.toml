@@ -4,6 +4,13 @@
   # Directory to publish
   publish = "dist"
 
+[build.environment]
+  # Build needs devDependencies (vite, tailwindcss) in every context;
+  # NODE_ENV=production otherwise makes npm omit them and PostCSS fails
+  # with "Cannot find module 'tailwindcss'".
+  NPM_CONFIG_PRODUCTION = "false"
+  HUSKY = "0"
+
 [functions]
   # Directory for serverless functions
   directory = "netlify/functions"

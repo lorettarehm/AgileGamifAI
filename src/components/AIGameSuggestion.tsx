@@ -2,13 +2,8 @@ import React, { useState } from 'react';
 import { ThumbsUp, ThumbsDown, Loader2 } from 'lucide-react';
 import { Button } from './ui/Button';
 import { Game } from '../types';
-import { createClient } from '@supabase/supabase-js';
 import { llmService } from '../services/llmService';
-
-const supabase = createClient(
-  import.meta.env.VITE_SUPABASE_URL,
-  import.meta.env.VITE_SUPABASE_ANON_KEY
-);
+import { saveLikedGame, adjustPopularity } from '../services/gamesApi';
 
 interface AIGameSuggestionProps {
   onGameGenerated: (game: Game) => void;
@@ -70,38 +65,9 @@ const AIGameSuggestion: React.FC<AIGameSuggestionProps> = ({ onGameGenerated }) 
     if (!suggestedGame) return;
 
     try {
-      // Check if game already exists
-      const { data: existingGame } = await supabase
-        .from('liked_games')
-        .select('id, popularity')
-        .eq('game_data->title', suggestedGame.title)
-        .single();
-
-      if (existingGame) {
-        // Update existing game's popularity
-        const { error } = await supabase
-          .from('liked_games')
-          .update({ popularity: (existingGame.popularity || 0) + 1 })
-          .eq('id', existingGame.id);
-
-        if (error) throw error;
-        setSavedGameId(existingGame.id);
-      } else {
-        // Insert new game
-        const { data, error } = await supabase
-          .from('liked_games')
-          .insert({
-            game_data: suggestedGame,
-            prompt: prompt || null,
-            popularity: 1,
-          })
-          .select('id')
-          .single();
-
-        if (error) throw error;
-        setSavedGameId(data.id);
-      }
-
+      // Server inserts, or increments popularity if the title exists (#137)
+      const id = await saveLikedGame(suggestedGame, prompt || undefined);
+      setSavedGameId(id);
       setSuggestedGame(null);
       setPrompt('');
     } catch (err) {
@@ -113,18 +79,7 @@ const AIGameSuggestion: React.FC<AIGameSuggestionProps> = ({ onGameGenerated }) 
   const handleDislike = async () => {
     if (savedGameId) {
       try {
-        const { data: existingGame } = await supabase
-          .from('liked_games')
-          .select('popularity')
-          .eq('id', savedGameId)
-          .single();
-
-        if (existingGame) {
-          await supabase
-            .from('liked_games')
-            .update({ popularity: Math.max(0, (existingGame.popularity || 0) - 1) })
-            .eq('id', savedGameId);
-        }
+        await adjustPopularity(savedGameId, -1);
       } catch (err) {
         console.error('Error updating game popularity:', err);
       }

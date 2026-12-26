@@ -43,10 +43,15 @@ https://lorettarehm.github.io/AgileGamifAI/
 
 Create a `.env` file in the root directory (use `.env.example` as a template):
 
+Database and AI keys are server-side only (Netlify environment variables,
+never committed, never `VITE_`-prefixed):
+
 ```env
-VITE_SUPABASE_URL=your_supabase_project_url
-VITE_SUPABASE_ANON_KEY=your_supabase_anonymous_key
+DATABASE_URL=postgresql://user:password@host/database?sslmode=require
+HF_ACCESS_TOKEN=your_huggingface_access_token
 ```
+
+See `db/neon/README.md` for the Neon setup (free plan, no keep-alive pause).
 
 **⚠️ Security Note**: This application requires an API key for AI features. In client-side applications like this, API keys in environment variables prefixed with `VITE_` are exposed in the built bundle. For production use, consider implementing a backend API or serverless functions to securely handle LLM calls.
 
@@ -163,7 +168,7 @@ The application will be available at `http://localhost:5173`
 | **Frontend**         | React 18+ with TypeScript               | Modern, type-safe UI development                           |
 | **Styling**          | Tailwind CSS                            | Responsive, utility-first styling                          |
 | **Build Tool**       | Vite                                    | Fast development and optimized builds                      |
-| **Database**         | Supabase                                | Real-time database and authentication                      |
+| **Database**         | Neon (serverless Postgres)              | Game library storage, no inactivity pause                  |
 | **AI Integration**   | Hugging Face API + Serverless Functions | **Secure** natural language processing for game generation |
 | **Serverless**       | Netlify Functions                       | **Secure API proxy** for LLM calls                         |
 | **Icons**            | Lucide React                            | Consistent, accessible iconography                         |

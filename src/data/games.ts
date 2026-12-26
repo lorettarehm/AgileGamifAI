@@ -26,6 +26,9 @@ export const sampleGames: Game[] = [
     `,
     complexity: 'Easy',
     isFavorite: false,
+    learningOutcomes: ['Relative estimation', 'Consensus building', 'Shared understanding of work'],
+    isAccessible: true,
+    requiredKnowledgeLevel: 'Agile Basics',
   },
   {
     id: '2',
@@ -53,6 +56,9 @@ export const sampleGames: Game[] = [
     `,
     complexity: 'Medium',
     isFavorite: false,
+    learningOutcomes: ['Identifying helping and hindering forces', 'Surfacing risks', 'Agreeing improvement actions'],
+    isAccessible: true,
+    requiredKnowledgeLevel: 'Agile Basics',
   },
   {
     id: '3',
@@ -80,6 +86,9 @@ export const sampleGames: Game[] = [
     `,
     complexity: 'Medium',
     isFavorite: false,
+    learningOutcomes: ['Flow and bottlenecks', 'Self-organisation', 'Continuous improvement through iteration'],
+    isAccessible: false,
+    requiredKnowledgeLevel: 'New to Agile',
   },
   {
     id: '4',
@@ -112,6 +121,9 @@ export const sampleGames: Game[] = [
     `,
     complexity: 'Hard',
     isFavorite: false,
+    learningOutcomes: ['Visualising workflow', 'WIP limits', 'Pull systems and throughput'],
+    isAccessible: true,
+    requiredKnowledgeLevel: 'Agile Practitioner',
   },
   {
     id: '5',
@@ -138,5 +150,8 @@ export const sampleGames: Game[] = [
     `,
     complexity: 'Easy',
     isFavorite: false,
+    learningOutcomes: ['Team prioritisation', 'Making preferences visible', 'Reaching a shared decision'],
+    isAccessible: true,
+    requiredKnowledgeLevel: 'New to Agile',
   },
 ];
