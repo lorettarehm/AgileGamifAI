@@ -53,7 +53,7 @@ describe('games function', () => {
     const res = await handler(mockEvent('GET'));
     expect(res.statusCode).toBe(200);
     expect(JSON.parse(res.body).games).toHaveLength(1);
-    expect(calls[0].text).toContain('ORDER BY popularity DESC');
+    expect(calls[0]?.text).toContain('ORDER BY popularity DESC');
   });
 
   it('POST inserts a new game with popularity 1', async () => {
@@ -62,10 +62,10 @@ describe('games function', () => {
     const res = await handler(mockEvent('POST', { game_data: { title: 'New' }, prompt: 'p' }));
     expect(res.statusCode).toBe(201);
     expect(JSON.parse(res.body).id).toBe('new-id');
-    expect(calls[1].text).toContain('INSERT INTO liked_games');
+    expect(calls[1]?.text).toContain('INSERT INTO liked_games');
     // Title is passed as a bound parameter, never interpolated into SQL text
-    expect(calls[0].values).toContain('New');
-    expect(calls[0].text).not.toContain('New');
+    expect(calls[0]?.values).toContain('New');
+    expect(calls[0]?.text).not.toContain('New');
   });
 
   it('POST increments popularity when the title already exists', async () => {
@@ -74,7 +74,7 @@ describe('games function', () => {
     const res = await handler(mockEvent('POST', { game_data: { title: 'Dup' } }));
     expect(res.statusCode).toBe(200);
     expect(JSON.parse(res.body).popularity).toBe(3);
-    expect(calls[1].text).toContain('popularity = COALESCE(popularity, 0) + 1');
+    expect(calls[1]?.text).toContain('popularity = COALESCE(popularity, 0) + 1');
   });
 
   it('POST rejects invalid game_data', async () => {
@@ -92,7 +92,7 @@ describe('games function', () => {
     expect((await handler(mockEvent('PUT', { id: 'nope', delta: 1 }))).statusCode).toBe(400);
     const res = await handler(mockEvent('PUT', { id, delta: -1 }));
     expect(res.statusCode).toBe(200);
-    expect(calls[0].text).toContain('GREATEST(0,');
+    expect(calls[0]?.text).toContain('GREATEST(0,');
   });
 
   it('returns 500 when DATABASE_URL is not configured', async () => {

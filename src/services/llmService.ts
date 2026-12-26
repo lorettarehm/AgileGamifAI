@@ -40,26 +40,26 @@ function isValidGameData(data: unknown): data is GeneratedGameData {
 
   // Check for required string fields
   const hasRequiredStrings =
-    typeof obj.title === 'string' &&
-    typeof obj.description === 'string' &&
-    typeof obj.instructions === 'string' &&
-    typeof obj.facilitationTips === 'string';
+    typeof obj['title'] === 'string' &&
+    typeof obj['description'] === 'string' &&
+    typeof obj['instructions'] === 'string' &&
+    typeof obj['facilitationTips'] === 'string';
 
   // Check for required array fields
   const hasRequiredArrays =
-    Array.isArray(obj.framework) &&
-    Array.isArray(obj.purpose) &&
-    Array.isArray(obj.materials) &&
-    Array.isArray(obj.learningOutcomes);
+    Array.isArray(obj['framework']) &&
+    Array.isArray(obj['purpose']) &&
+    Array.isArray(obj['materials']) &&
+    Array.isArray(obj['learningOutcomes']);
 
   // Check for required number fields
   const hasRequiredNumbers =
-    typeof obj.minParticipants === 'number' &&
-    typeof obj.maxParticipants === 'number' &&
-    typeof obj.duration === 'number';
+    typeof obj['minParticipants'] === 'number' &&
+    typeof obj['maxParticipants'] === 'number' &&
+    typeof obj['duration'] === 'number';
 
   // Check for required boolean fields
-  const hasRequiredBooleans = typeof obj.isAccessible === 'boolean';
+  const hasRequiredBooleans = typeof obj['isAccessible'] === 'boolean';
 
   return hasRequiredStrings && hasRequiredArrays && hasRequiredNumbers && hasRequiredBooleans;
 }
@@ -151,7 +151,7 @@ class LLMService {
   constructor() {
     // Configure rate limits based on environment
     const isDevelopment =
-      (typeof process !== 'undefined' && process.env.NODE_ENV === 'development') ||
+      (typeof process !== 'undefined' && process.env['NODE_ENV'] === 'development') ||
       getEnvVar('DEV') === 'true';
     const maxRequests = isDevelopment ? 50 : 20; // More lenient for development
     const timeWindow = 1; // 1 minute window
