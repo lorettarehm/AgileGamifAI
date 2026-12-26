@@ -19,7 +19,6 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@huggingface/inference": "^2.6.4",
     "@neondatabase/serverless": "^1.0.1",
     "class-variance-authority": "^0.7.0",
     "lucide-react": "^0.546.0",
