@@ -38,7 +38,7 @@ const mockEvent = (httpMethod: string, body?: unknown): HandlerEvent => ({
   body: body === undefined ? null : JSON.stringify(body),
 });
 
-const ORIGINAL_TOKEN = process.env.HF_ACCESS_TOKEN;
+const ORIGINAL_TOKEN = process.env['HF_ACCESS_TOKEN'];
 
 beforeEach(() => {
   mockTextGeneration.mockReset();
@@ -47,8 +47,8 @@ beforeEach(() => {
 
 afterEach(() => {
   jest.restoreAllMocks();
-  if (ORIGINAL_TOKEN === undefined) delete process.env.HF_ACCESS_TOKEN;
-  else process.env.HF_ACCESS_TOKEN = ORIGINAL_TOKEN;
+  if (ORIGINAL_TOKEN === undefined) delete process.env['HF_ACCESS_TOKEN'];
+  else process.env['HF_ACCESS_TOKEN'] = ORIGINAL_TOKEN;
 });
 
 describe.each([
@@ -56,7 +56,7 @@ describe.each([
   ['generateCompleteGame', generateCompleteGame.handler, { userPrompt: 'u', systemPrompt: 's' }],
 ])('%s', (_name, handler, validBody) => {
   it('returns 500 when HF_ACCESS_TOKEN is not configured', async () => {
-    delete process.env.HF_ACCESS_TOKEN;
+    delete process.env['HF_ACCESS_TOKEN'];
     const res = await handler(mockEvent('POST', validBody));
     expect(res.statusCode).toBe(500);
     expect(JSON.parse(res.body).error).toContain('not configured');
@@ -64,20 +64,20 @@ describe.each([
   });
 
   it('returns 405 for non-POST', async () => {
-    process.env.HF_ACCESS_TOKEN = 'test-token';
+    process.env['HF_ACCESS_TOKEN'] = 'test-token';
     const res = await handler(mockEvent('GET'));
     expect(res.statusCode).toBe(405);
   });
 
   it('returns 400 when required parameters are missing', async () => {
-    process.env.HF_ACCESS_TOKEN = 'test-token';
+    process.env['HF_ACCESS_TOKEN'] = 'test-token';
     const res = await handler(mockEvent('POST', {}));
     expect(res.statusCode).toBe(400);
     expect(mockTextGeneration).not.toHaveBeenCalled();
   });
 
   it('returns parsed game data on success', async () => {
-    process.env.HF_ACCESS_TOKEN = 'test-token';
+    process.env['HF_ACCESS_TOKEN'] = 'test-token';
     mockTextGeneration.mockResolvedValue({
       generated_text: JSON.stringify({ title: 'Sailboat Retro' }),
     });
@@ -88,14 +88,14 @@ describe.each([
   });
 
   it('returns 500 when the model call fails', async () => {
-    process.env.HF_ACCESS_TOKEN = 'test-token';
+    process.env['HF_ACCESS_TOKEN'] = 'test-token';
     mockTextGeneration.mockRejectedValue(new Error('model unavailable'));
     const res = await handler(mockEvent('POST', validBody));
     expect(res.statusCode).toBe(500);
   });
 
   it('returns 500 when the model returns non-JSON', async () => {
-    process.env.HF_ACCESS_TOKEN = 'test-token';
+    process.env['HF_ACCESS_TOKEN'] = 'test-token';
     mockTextGeneration.mockResolvedValue({ generated_text: 'not json at all' });
     const res = await handler(mockEvent('POST', validBody));
     expect(res.statusCode).toBe(500);
