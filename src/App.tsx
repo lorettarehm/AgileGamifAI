@@ -8,12 +8,8 @@ import GameCreate from './components/GameCreate';
 import GameFacilitator from './components/GameFacilitator';
 import { Button } from './components/ui/Button';
 import { BookOpenText, ChevronLeft, ChevronRight } from 'lucide-react';
-import { createClient } from '@supabase/supabase-js';
-
-const supabase = createClient(
-  import.meta.env.VITE_SUPABASE_URL,
-  import.meta.env.VITE_SUPABASE_ANON_KEY
-);
+import { fetchLikedGames } from './services/gamesApi';
+import { sampleGames } from './data/games';
 
 function App() {
   // State
@@ -34,7 +30,6 @@ function App() {
   >('library');
   const [currentPage, setCurrentPage] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
 
   // Calculate items per page based on screen size
   const getItemsPerPage = () => {
@@ -55,28 +50,18 @@ function App() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Fetch games from database
+  // Fetch games from the Neon-backed Netlify function (issue #137).
+  // Falls back to the built-in sample games (#132) so the library
+  // never blanks if the database is unreachable or empty.
   useEffect(() => {
     const fetchGames = async () => {
       try {
         setIsLoading(true);
-        const { data, error } = await supabase
-          .from('liked_games')
-          .select('*')
-          .order('popularity', { ascending: false });
-
-        if (error) throw error;
-
-        const formattedGames = data.map((item) => ({
-          ...item.game_data,
-          id: item.id,
-          isFavorite: false,
-        }));
-
-        setGames(formattedGames);
+        const likedGames = await fetchLikedGames();
+        setGames(likedGames.length > 0 ? likedGames : sampleGames);
       } catch (err) {
-        console.error('Error fetching games:', err);
-        setError('Failed to load games. Please try again later.');
+        console.error('Error fetching games, showing sample games:', err);
+        setGames(sampleGames);
       } finally {
         setIsLoading(false);
       }
@@ -233,8 +218,7 @@ function App() {
             <GameFilter filters={filters} onFilterChange={setFilters} />
             {isLoading ? (
               <div className="text-center py-8 text-teal-600">Loading games...</div>
-            ) : error ? (
-              <div className="text-center py-8 text-red-600">{error}</div>
+) : (
             ) : (
               <>
                 <GameGrid

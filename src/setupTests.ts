@@ -32,14 +32,9 @@ Object.defineProperty(window, 'matchMedia', {
 Object.defineProperty(global, 'importMeta', {
   value: {
     env: {
-      VITE_SUPABASE_URL: 'https://test.supabase.co',
-      VITE_SUPABASE_ANON_KEY: 'test-key',
-      // Note: VITE_HF_ACCESS_TOKEN removed - API keys now handled server-side
+      // Note: database/AI keys are server-side only (Netlify functions)
     },
   },
 });
 
-// Mock Supabase environment variables
-process.env.VITE_SUPABASE_URL = 'https://test.supabase.co';
-process.env.VITE_SUPABASE_ANON_KEY = 'test-key';
-// Note: VITE_HF_ACCESS_TOKEN removed - API keys now handled server-side
+// Note: database/AI keys are server-side only (Netlify functions)
