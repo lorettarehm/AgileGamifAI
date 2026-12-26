@@ -4,6 +4,8 @@ import { Button } from './ui/Button';
 import { Game, AgileFramework, GamePurpose, GameComplexity, AgileKnowledgeLevel } from '../types';
 import { Badge } from './ui/Badge';
 import { llmService, type PartialGameData } from '../services/llmService';
+import GameJsonPreview from './GameJsonPreview';
+import AIGameSuggestion from './AIGameSuggestion';
 
 interface GameCreateProps {
   onBack: () => void;
@@ -243,6 +245,17 @@ const GameCreate = ({ onBack, onSaveGame }: GameCreateProps) => {
             Create New Agile Game
           </h1>
         </div>
+      </div>
+
+      <div className="p-4 pb-0 sm:p-6 sm:pb-0">
+        <AIGameSuggestion
+          onGameGenerated={(generated) => {
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+            const { id: _id, ...rest } = generated;
+            setGame({ ...DEFAULT_GAME, ...rest });
+            setErrors({});
+          }}
+        />
       </div>
 
       <form onSubmit={handleSubmit} className="p-4 sm:p-6">
@@ -569,6 +582,14 @@ const GameCreate = ({ onBack, onSaveGame }: GameCreateProps) => {
             </div>
           )}
         </div>
+
+        <GameJsonPreview
+          game={game}
+          onApply={(applied) => {
+            setGame(applied);
+            setErrors({});
+          }}
+        />
 
         <div className="flex flex-col sm:flex-row justify-end space-y-2 sm:space-y-0 sm:space-x-4">
           <Button
