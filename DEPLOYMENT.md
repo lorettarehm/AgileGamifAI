@@ -88,3 +88,15 @@ Note: AI features will not work without the serverless functions.
 1. Ensure Netlify CLI is installed: `npm install -g netlify-cli`
 2. Set local environment: `netlify env:set HF_ACCESS_TOKEN your_token`
 3. Use `netlify dev` instead of `npm run dev`
+
+## Database: Neon (issue #137)
+
+The game library lives in Neon Postgres (free plan, no inactivity pause —
+compute scales to zero and wakes on the next query, so nothing needs
+keeping alive). Setup, schema and Supabase data-copy steps:
+see `db/neon/README.md`.
+
+- `DATABASE_URL` is set in Netlify env vars only, never committed,
+  never `VITE_`-prefixed.
+- Endpoint: `/.netlify/functions/games` (GET list, POST save/increment,
+  PUT popularity +/-1). The browser holds no database credentials.
