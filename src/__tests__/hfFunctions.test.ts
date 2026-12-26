@@ -5,13 +5,18 @@
  * generic UI error; these tests pin the 500 contract.
  */
 
-const mockTextGeneration = jest.fn();
+jest.mock('@huggingface/inference', () => {
+  const textGeneration = jest.fn();
+  return {
+    HfInference: jest.fn().mockImplementation(() => ({ textGeneration })),
+    __mockTextGeneration: textGeneration,
+  };
+});
 
-jest.mock('@huggingface/inference', () => ({
-  HfInference: jest.fn().mockImplementation(() => ({
-    textGeneration: mockTextGeneration,
-  })),
-}));
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { __mockTextGeneration: mockTextGeneration } = require('@huggingface/inference') as {
+  __mockTextGeneration: jest.Mock;
+};
 
 type HandlerEvent = { httpMethod: string; body: string | null };
 type HandlerResponse = { statusCode: number; body: string };
