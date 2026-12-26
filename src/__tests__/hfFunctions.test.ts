@@ -57,17 +57,17 @@ describe('extractJsonObject', () => {
 
 describe('HF generation functions (mocked fetch)', () => {
   const originalFetch = globalThis.fetch;
-  const originalToken = process.env.HF_ACCESS_TOKEN;
+  const originalToken = process.env['HF_ACCESS_TOKEN'];
 
   beforeEach(() => {
-    process.env.HF_ACCESS_TOKEN = 'test-token';
+    process.env['HF_ACCESS_TOKEN'] = 'test-token';
     jest.spyOn(console, 'error').mockImplementation(() => {});
   });
 
   afterEach(() => {
     globalThis.fetch = originalFetch;
-    if (originalToken === undefined) delete process.env.HF_ACCESS_TOKEN;
-    else process.env.HF_ACCESS_TOKEN = originalToken;
+    if (originalToken === undefined) delete process.env['HF_ACCESS_TOKEN'];
+    else process.env['HF_ACCESS_TOKEN'] = originalToken;
     jest.restoreAllMocks();
   });
 
@@ -88,7 +88,7 @@ describe('HF generation functions (mocked fetch)', () => {
       { headers: Record<string, string>; body: string },
     ];
     expect(url).toBe('https://router.huggingface.co/v1/chat/completions');
-    expect(init.headers.Authorization).toBe('Bearer test-token');
+    expect(init.headers['Authorization']).toBe('Bearer test-token');
     const payload = JSON.parse(init.body);
     expect(payload.messages[0]).toEqual({ role: 'system', content: 'sys' });
     expect(payload.model).toContain(':cheapest');
@@ -121,7 +121,7 @@ describe('HF generation functions (mocked fetch)', () => {
   });
 
   it('missing token returns configured-500 without calling fetch', async () => {
-    delete process.env.HF_ACCESS_TOKEN;
+    delete process.env['HF_ACCESS_TOKEN'];
     const fetchMock = mockFetch('{}');
     globalThis.fetch = fetchMock as unknown as typeof fetch;
     const res = await generateGameData.handler(
