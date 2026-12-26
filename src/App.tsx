@@ -218,7 +218,6 @@ function App() {
             <GameFilter filters={filters} onFilterChange={setFilters} />
             {isLoading ? (
               <div className="text-center py-8 text-teal-600">Loading games...</div>
-) : (
             ) : (
               <>
                 <GameGrid
