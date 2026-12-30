@@ -25,7 +25,7 @@ Thank you for your interest in contributing to AgileGamifAI! This document provi
 
 ### Prerequisites
 
-- Node.js 20+
+- Node.js 20.19+ or 22.12+
 - npm or yarn
 - Git
 
