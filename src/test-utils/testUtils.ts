@@ -87,9 +87,4 @@ export const mockSupabaseClient = {
   })),
 };
 
-// Mock environment variables
-export const mockEnvVars = {
-  VITE_SUPABASE_URL: 'https://test.supabase.co',
-  VITE_SUPABASE_ANON_KEY: 'test-key',
-  // Note: VITE_HF_ACCESS_TOKEN removed - API keys now handled server-side
-};
+// Environment secrets are available only to Netlify functions.

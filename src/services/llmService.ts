@@ -352,7 +352,7 @@ class LLMService {
 
     return {
       available: this.isAvailable(),
-      hasApiKey: !!getEnvVar('VITE_HF_ACCESS_TOKEN'),
+      hasApiKey: false,
       baseUrl: this.config.baseUrl,
       rateLimit: this.getRateLimitStatus(),
     };

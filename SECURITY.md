@@ -33,9 +33,15 @@ If you discover a security vulnerability in AgileGamifAI, please report it respo
 
 **For Developers:**
 
-- This is a client-side React application with exposed environment variables
-- API keys in `VITE_*` variables are visible in the browser
-- Use demo/limited API keys for public deployments
+- Never commit `.env` files or real credentials
+- Store `HF_ACCESS_TOKEN` and `DATABASE_URL` in Netlify as server-side environment variables
+- Never put secrets in `VITE_*` variables; Vite exposes them to the browser
+
+### Credential History
+
+The affected legacy credentials were rotated or are no longer used. A previously tracked
+`.env` file may remain in repository history and the shared history has not been rewritten;
+that residual exposure is accepted, and the values from old revisions must not be reused.
 
 ## Security Updates
 
